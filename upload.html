@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Upload</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #a2ccf6, #00bfff);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container{
+    background:white;
+    padding:40px;
+    width:350px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+}
+h2{
+    color:#1e90ff;
+    margin-bottom:20px;
+}
+input[type="file"]{
+    margin:15px 0;
+}
+button{
+    width:50%;
+    padding:10px;
+    background:#1e90ff;
+    color:white;
+    border:none;
+    border-radius:25px;
+    margin-top:15px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+button:hover{
+    background:#0066cc;
+}
+#preview{
+    margin-top:20px;
+    max-width:100%;
+    border-radius:10px;
+    display:none;
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Upload your Certificates</h2>
+
+    <input type="file" id="imageInput" accept="image/*">
+    <button onclick="previewImage()">Upload</button>
+
+    <img id="preview">
+</div>
+<script>
+function previewImage(){
+    let file = document.getElementById("imageInput").files[0];
+    if(file){
+        let reader = new FileReader();
+
+        reader.onload = function(e){
+            let img = document.getElementById("preview");
+            img.src = e.target.result;
+            img.style.display = "block";
+        }
+
+        reader.readAsDataURL(file);
+    }
+    else{
+        alert("Please select an image!");
+    }
+}
+</script>
+</body>
+</html>
+
